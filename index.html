@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrukturProjek — Extract • Manage • Share</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Rajdhani (Mecha Display), Plus Jakarta Sans (UI), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Highlight.js for Code Syntax Preview -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+
+  <!-- Main Mecha-Cyber-Glass Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Cyber Grid & Crimson Glows -->
+  <div class="cyber-bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow glow-top-right" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-left" aria-hidden="true"></div>
+
+  <!-- Global Drag Overlay -->
+  <div id="globalDropOverlay" class="global-drop-overlay hidden">
+    <div class="drop-target-frame">
+      <div class="drop-icon-pulse">
+        <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <h2>LEPASKAN FILE ZIP DI SINI</h2>
+      <p>Sistem akan otomatis mengekstrak dan membangun struktur direktori asli</p>
+    </div>
+  </div>
+
+  <!-- TOP HUD HEADER -->
+  <header class="topbar glass-panel">
+    <div class="topbar-left">
+      <button id="mobileMenuBtn" class="icon-btn mobile-only" title="Toggle Menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <a href="#dashboard" class="brand-logo" data-nav="dashboard">
+        <img src="assets/logo.svg" alt="StrukturProjek Logo" class="brand-emblem" />
+        <div class="brand-text">
+          <span class="brand-title">Struktur<span class="accent-red">Projek</span></span>
+          <span class="brand-subtitle">Extract • Manage • Share</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <button class="top-nav-item active" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="top-nav-item" data-nav="projects">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Projects</span>
+        </button>
+        <button class="top-nav-item" data-nav="storage">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span>Vault Storage</span>
+        </button>
+        <button class="top-nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="top-nav-item" data-nav="about">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>About</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="hud-hazard-stripes" aria-hidden="true"></div>
+      <div class="status-pill" title="Client-Side Extraction Engine Ready">
+        <span class="pulse-dot"></span>
+        <span>Online • <strong id="pingLatency">8ms</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP LAYOUT -->
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="sidebar glass-panel">
+      <div class="sidebar-nav">
+        <button class="side-nav-item active" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Dashboard</span>
+          <span class="nav-arrow">›</span>
+        </button>
+        <button class="side-nav-item" data-nav="projects">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>My Projects</span>
+          <span id="sidebarProjectCount" class="badge-count">0</span>
+        </button>
+        <button class="side-nav-item" data-nav="storage">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span>Cloud Storage</span>
+        </button>
+        <button class="side-nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="side-nav-item" data-nav="about">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Help Center</span>
+        </button>
+      </div>
+
+      <!-- Mecha Cyber Unit Artwork Card -->
+      <div class="sidebar-mecha-card">
+        <div class="mecha-visual">
+          <svg viewBox="0 0 220 200" class="mecha-core-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="corePulse" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2a3c" stop-opacity="0.55"/>
+                <stop offset="60%" stop-color="#880e19" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#09090d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="95" r="85" fill="url(#corePulse)"/>
+            <circle cx="110" cy="95" r="64" fill="none" stroke="rgba(225,29,46,0.35)" stroke-width="1.5" stroke-dasharray="12 6"/>
+            <circle cx="110" cy="95" r="48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M68 72 L92 72 L100 80 L152 80 L152 124 L68 124 Z" fill="#13131b" stroke="#ff2a3c" stroke-width="2"/>
+            <path d="M116 88 L103 88 L98 99 L111 99 L103 115 L122 100 L109 100 Z" fill="#ff2a3c"/>
+            <line x1="25" y1="95" x2="54" y2="95" stroke="#e11d2e" stroke-width="1.5"/>
+            <line x1="166" y1="95" x2="195" y2="95" stroke="#e11d2e" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="mecha-card-meta">
+          <span class="jp-tag">プロジェクト • ARCHIVE CORE</span>
+          <div class="storage-mini-bar">
+            <div id="sidebarStorageFill" class="storage-mini-fill" style="width: 8%"></div>
+          </div>
+          <div class="storage-mini-text">
+            <span>Vault Local</span>
+            <span id="sidebarStorageText">0 MB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="version-title">StrukturProjek v2.0</div>
+        <div class="version-build">AI-Share &amp; Gist Bridge Ready</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="main-content">
+      <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+      <section id="view-dashboard" class="view-section active">
+        <!-- Hero Banner -->
+        <div class="hero-banner glass-panel mecha-chamfer">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="dot"></span> AUTO-STRUCTURE EXTRACTION ENGINE
+            </div>
+            <h1>Selamat Datang di <span class="brand-highlight">Struktur<span class="accent-red">Projek</span></span></h1>
+            <p class="hero-desc">
+              Ekstrak file ZIP secara otomatis menjadi struktur direktori asli seperti repositori GitHub. Simpan di browser, pratinjau kode &amp; aset, unduh file satuan maupun arsip lengkap, serta bagikan langsung untuk AI maupun tim.
+            </p>
+          </div>
+          <div class="hero-graphic" aria-hidden="true">
+            <div class="cyber-folder-3d">
+              <div class="orbit-ring"></div>
+              <div class="folder-plate">
+                <img src="assets/logo.svg" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div id="dropZone" class="upload-zone glass-panel" tabindex="0" role="button" aria-label="Upload file ZIP">
+          <input type="file" id="zipFileInput" accept=".zip,application/zip,application/x-zip-compressed" multiple hidden />
+          <div class="upload-zone-left">
+            <div class="upload-cloud-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="upload-text">
+              <h3>Drag &amp; Drop file ZIP di sini</h3>
+              <p>atau <span class="underline-link">klik untuk memilih file</span> dari perangkatmu</p>
+              <span class="upload-hint">Mendukung multi-file .zip • Ekstraksi instan 100% di browser (tanpa batas upload server)</span>
+            </div>
+          </div>
+          <div class="upload-zone-right">
+            <button type="button" id="triggerUploadBtn" class="btn-mecha-primary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Upload &amp; Ekstrak</span>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <!-- Extraction Progress Bar -->
+          <div id="extractProgressBox" class="extract-progress-box hidden">
+            <div class="progress-header">
+              <span id="extractStatusLabel">Mengekstrak arsip...</span>
+              <span id="extractPercentLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="extractProgressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Workspace: Projek Saya -->
+        <div class="workspace-grid">
+          <!-- Column 1: Project List -->
+          <div class="workspace-panel glass-panel project-list-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ff2a3c" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <h2>Projek Saya</h2>
+              </div>
+              <button id="newProjectMiniBtn" class="icon-btn" title="Tambah ZIP Baru">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+
+            <div id="projectListContainer" class="project-list-scroll">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Column 2: GitHub-Style Directory Explorer -->
+          <div class="workspace-panel glass-panel explorer-panel">
+            <div class="explorer-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="fileSearchInput" placeholder="Cari file atau folder dalam projek..." />
+              </div>
+
+              <div class="explorer-controls">
+                <select id="fileTypeFilter" class="cyber-select" title="Filter Tipe File">
+                  <option value="all">Semua Tipe</option>
+                  <option value="folder">Folder</option>
+                  <option value="code">Kode Sumber</option>
+                  <option value="image">Gambar / Aset</option>
+                  <option value="doc">Dokumen / Config</option>
+                </select>
+
+                <div class="view-toggle-group" role="group" aria-label="Mode Tampilan">
+                  <button id="viewModeBrowserBtn" class="toggle-btn active" title="Tampilan Folder (GitHub Style)">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                  </button>
+                  <button id="viewModeTreeBtn" class="toggle-btn" title="Tampilan Pohon Struktur Lengkap">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Breadcrumb Path Navigation -->
+            <div class="breadcrumb-bar">
+              <div id="breadcrumbPath" class="breadcrumb-items">
+                <span class="crumb-root">Pilih atau upload projek ZIP</span>
+              </div>
+              <button id="downloadCurrentFolderBtn" class="btn-cyber-ghost btn-xs hidden" title="Download folder aktif sebagai ZIP">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>ZIP Folder Ini</span>
+              </button>
+            </div>
+
+            <!-- File & Directory Entries -->
+            <div id="fileExplorerBody" class="file-explorer-body">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Column 3: Project Info & Quick Actions -->
+          <div class="workspace-panel glass-panel info-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ff2a3c" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <h2>Informasi Projek</h2>
+              </div>
+            </div>
+
+            <div id="projectInfoContent" class="project-info-body">
+              <div class="project-identity-box">
+                <div class="project-cube-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ff2a3c" stroke-width="1.8">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                  </svg>
+                </div>
+                <div class="project-name-row">
+                  <h3 id="infoProjectName">-</h3>
+                  <button id="renameProjectBtn" class="icon-btn-sm" title="Ubah Nama Projek">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="meta-table">
+                <div class="meta-row">
+                  <span class="meta-label">Ukuran Total</span>
+                  <span id="infoProjectSize" class="meta-value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">Total Struktur</span>
+                  <span id="infoProjectCounts" class="meta-value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">Tanggal Ekstrak</span>
+                  <span id="infoProjectDate" class="meta-value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">Status</span>
+                  <span class="status-badge-green"><span class="dot"></span> Siap</span>
+                </div>
+              </div>
+
+              <div id="extractSuccessBanner" class="success-callout">
+                <div class="check-circle">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <strong>Struktur siap dibagikan!</strong>
+                  <p>Export ke AI, buat link custom, atau download arsip kapan saja.</p>
+                </div>
+              </div>
+
+              <div class="quick-actions-section">
+                <div class="section-kicker">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff2a3c" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>Aksi Cepat</span>
+                </div>
+
+                <button id="shareProjectBtn" class="btn-mecha-primary btn-block">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  <span>Bagikan / Export untuk AI</span>
+                </button>
+
+                <button id="downloadAllBtn" class="btn-cyber-outline btn-block">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Download Semua (.ZIP)</span>
+                </button>
+
+                <button id="deleteProjectBtn" class="btn-cyber-danger btn-block">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <span>Hapus Projek</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: ALL PROJECTS GRID ==================== -->
+      <section id="view-projects" class="view-section">
+        <div class="section-header-bar glass-panel">
+          <div>
+            <h2>Semua Projek Tersimpan</h2>
+            <p>Kelola seluruh repositori hasil ekstraksi ZIP yang tersimpan secara permanen di browser.</p>
+          </div>
+          <div class="header-actions">
+            <button id="projectsViewUploadBtn" class="btn-mecha-primary">
+              <span>+ Upload ZIP Baru</span>
+            </button>
+          </div>
+        </div>
+        <div id="allProjectsGrid" class="projects-card-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: VAULT STORAGE ==================== -->
+      <section id="view-storage" class="view-section">
+        <div class="section-header-bar glass-panel">
+          <div>
+            <h2>Vault Storage &amp; File Repository</h2>
+            <p>Penyimpanan lokal terstruktur (IndexedDB) untuk menyimpan dan mengunduh ulang file kapan saja.</p>
+          </div>
+          <button id="exportAllVaultBtn" class="btn-cyber-outline">
+            <span>Backup Semua Projek (.ZIP)</span>
+          </button>
+        </div>
+
+        <div class="storage-stats-grid">
+          <div class="stat-card glass-panel">
+            <span class="stat-label">Total Projek</span>
+            <strong id="statTotalProjects" class="stat-num">0</strong>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-label">Total File Tersimpan</span>
+            <strong id="statTotalFiles" class="stat-num">0</strong>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-label">Total Folder</span>
+            <strong id="statTotalFolders" class="stat-num">0</strong>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-label">Kapasitas Terpakai</span>
+            <strong id="statTotalBytes" class="stat-num accent-red">0 MB</strong>
+          </div>
+        </div>
+
+        <div class="glass-panel storage-breakdown-panel">
+          <h3>Distribusi File di Vault</h3>
+          <div id="storageBreakdownList" class="breakdown-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: SETTINGS ==================== -->
+      <section id="view-settings" class="view-section">
+        <div class="section-header-bar glass-panel">
+          <div>
+            <h2>Pengaturan Sistem</h2>
+            <p>Sesuaikan preferensi tampilan Mecha-Cyber, token GitHub Gist untuk link AI, dan manajemen vault.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="glass-panel setting-card">
+            <h3>GitHub Gist Token (Link Pendek &amp; AI-Readable)</h3>
+            <p>Opsional: Masukkan GitHub Personal Access Token (izin <code>gist</code>) agar projek bisa dipublikasikan menjadi link pendek &amp; URL teks mentah yang langsung bisa dibaca AI.</p>
+            <div class="copy-input-row">
+              <input type="password" id="settingGistToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+              <button id="saveGistTokenBtn" class="btn-mecha-primary btn-sm">Simpan</button>
+            </div>
+            <span id="gistTokenStatus" class="share-note">Status: Belum terhubung (tersimpan lokal di browsermu)</span>
+          </div>
+
+          <div class="glass-panel setting-card">
+            <h3>Mode Tampilan Default</h3>
+            <p>Pilih cara StrukturProjek menampilkan isi folder saat pertama kali membuka projek.</p>
+            <select id="settingDefaultView" class="cyber-select full-width">
+              <option value="browser">Folder Browser (Seperti GitHub)</option>
+              <option value="tree">Full Directory Tree (Pohon Lengkap)</option>
+            </select>
+          </div>
+
+          <div class="glass-panel setting-card">
+            <h3>Efek Visual &amp; Scanline HUD</h3>
+            <p>Aktifkan atau matikan grid cyber latar belakang dan glow intensitas tinggi.</p>
+            <label class="switch-row">
+              <span>Aktifkan Cyber Grid &amp; Glow</span>
+              <input type="checkbox" id="settingCyberGrid" checked />
+            </label>
+          </div>
+
+          <div class="glass-panel setting-card danger-border">
+            <h3>Zona Reset Vault</h3>
+            <p>Hapus seluruh data projek yang tersimpan di IndexedDB browser ini.</p>
+            <button id="clearAllVaultBtn" class="btn-cyber-danger">Hapus Semua Data Vault</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: ABOUT / HELP ==================== -->
+      <section id="view-about" class="view-section">
+        <div class="glass-panel about-card">
+          <div class="about-header">
+            <img src="assets/logo.svg" alt="StrukturProjek" width="56" height="56" />
+            <div>
+              <h2>StrukturProjek — Auto ZIP Structure Explorer</h2>
+              <span class="hero-badge">100% STATIC • GITHUB PAGES &amp; AI READY</span>
+            </div>
+          </div>
+          <div class="about-grid">
+            <div class="about-item">
+              <h4>1. Ekstraksi Struktur Otomatis</h4>
+              <p>Upload atau drag-and-drop file <code>.zip</code> apa saja. Struktur folder bersarang seperti <code>lib/services/api_client.dart</code> otomatis direkonstruksi persis seperti repositori GitHub.</p>
+            </div>
+            <div class="about-item">
+              <h4>2. Export Konteks untuk AI</h4>
+              <p>Gabungkan pohon struktur direktori beserta isi seluruh file kode menjadi 1 paket teks atau file <code>.md</code> dalam sekali klik untuk langsung dikirim ke Gemini, ChatGPT, atau Claude.</p>
+            </div>
+            <div class="about-item">
+              <h4>3. Link Custom &amp; GitHub Gist</h4>
+              <p>Bagikan link dengan nama projek custom (<code>?proj=nama-custom</code>) yang langsung membuka struktur projek di browser, atau gunakan GitHub Gist agar AI bisa membaca langsung lewat URL.</p>
+            </div>
+            <div class="about-item">
+              <h4>4. Simpan &amp; Download</h4>
+              <p>Semua file tersimpan permanen di IndexedDB browser sehingga bisa diunduh ulang satuan, per folder, atau sebagai arsip ZIP kapan saja.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer glass-panel">
+    <div>© 2026 <strong>StrukturProjek</strong>. Dibuat dengan <span class="accent-red">♥</span> untuk para developer.</div>
+    <div class="footer-right">
+      <div class="hud-hazard-stripes small" aria-hidden="true"></div>
+      <span>Build Greater Projects. Together.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: FILE PREVIEWER (GITHUB INSPECTOR) ==================== -->
+  <div id="filePreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-window modal-lg glass-panel">
+      <div class="modal-header">
+        <div class="modal-file-meta">
+          <span id="modalFileBadge" class="file-ext-badge">CODE</span>
+          <div>
+            <h3 id="modalFileName">filename.dart</h3>
+            <span id="modalFilePath" class="modal-subpath">lib/main.dart • 1.2 KB</span>
+          </div>
+        </div>
+        <div class="modal-header-actions">
+          <button id="modalCopyBtn" class="btn-cyber-outline btn-sm">
+            <span>Salin Isi</span>
+          </button>
+          <button id="modalDownloadBtn" class="btn-mecha-primary btn-sm">
+            <span>Download File</span>
+          </button>
+          <button id="closePreviewModalBtn" class="icon-btn" aria-label="Tutup">✕</button>
+        </div>
+      </div>
+
+      <div id="modalPreviewBody" class="modal-body preview-container"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SHARE & AI EXPORT HUB ==================== -->
+  <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-window modal-lg glass-panel">
+      <div class="modal-header">
+        <div class="modal-file-meta">
+          <span class="file-ext-badge">SHARE • AI</span>
+          <div>
+            <h3>Bagikan &amp; Export Struktur Projek</h3>
+            <span id="shareModalSubtitle" class="modal-subpath">Siapkan struktur projek untuk AI atau bagikan via tautan</span>
+          </div>
+        </div>
+        <button id="closeShareModalBtn" class="icon-btn" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="modal-body share-body">
+        <!-- Option 1: AI Context Bundle (Best for AI) -->
+        <div class="share-option-card highlight-card">
+          <div class="card-title-row">
+            <h4>1. Paket Konteks untuk AI (Struktur + Semua Kode)</h4>
+            <span class="badge-count" id="aiBundleStatsBadge">0 karakter</span>
+          </div>
+          <p>Menggabungkan pohon direktori lengkap + isi semua file teks/kode dalam format terstruktur. Tinggal klik <strong>Salin untuk AI</strong> lalu paste ke chat AI, atau unduh sebagai <code>.md</code>.</p>
+          <div class="btn-row-wrap">
+            <button id="copyAiBundleBtn" class="btn-mecha-primary btn-sm">
+              <span>Salin Semua untuk AI</span>
+            </button>
+            <button id="downloadAiBundleBtn" class="btn-cyber-outline btn-sm">
+              <span>Download AI Bundle (.MD)</span>
+            </button>
+            <button id="copyTreeTextBtn" class="btn-cyber-ghost btn-sm">
+              <span>Salin Pohon Struktur Saja</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Option 2: Short & AI-Readable Link via GitHub Gist -->
+        <div class="share-option-card">
+          <h4>2. Link Pendek &amp; AI-Readable (Via GitHub Gist)</h4>
+          <p>Menghasilkan tautan pendek <code>?proj=nama-custom&amp;gist=...</code> yang langsung membuka struktur projek di web ini <strong>sekaligus</strong> menyediakan link Raw Gist yang bisa dibaca langsung oleh AI.</p>
+
+          <div id="gistQuickTokenRow" class="copy-input-row mb-8">
+            <input type="password" id="modalGistTokenInput" placeholder="Masukkan GitHub Token (scope: gist)..." />
+            <button id="modalSaveGistTokenBtn" class="btn-cyber-outline btn-sm">Simpan Token</button>
+          </div>
+
+          <div class="btn-row-wrap mb-8">
+            <button id="publishGistBtn" class="btn-mecha-primary btn-sm">
+              <span>Buat Link Pendek Gist Sekarang</span>
+            </button>
+          </div>
+
+          <div id="gistResultBox" class="gist-result-box hidden">
+            <label class="mini-label">Link Web StrukturProjek (Langsung Buka Struktur):</label>
+            <div class="copy-input-row mb-8">
+              <input type="text" id="gistWebUrlInput" readonly />
+              <button id="copyGistWebUrlBtn" class="btn-cyber-outline btn-sm">Salin</button>
+            </div>
+            <label class="mini-label">Link Raw AI-Readable (Kirim Link Ini ke AI):</label>
+            <div class="copy-input-row">
+              <input type="text" id="gistRawUrlInput" readonly />
+              <button id="copyGistRawUrlBtn" class="btn-cyber-outline btn-sm">Salin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 3: Direct Custom URL Link (Without Token) -->
+        <div class="share-option-card">
+          <h4>3. Link Custom Langsung (Tanpa Login / Tanpa Token)</h4>
+          <p>Saat orang lain mengklik link ini di browser, halaman langsung otomatis membuka projekmu dalam tampilan pohon struktur.</p>
+          <div class="copy-input-row mb-8">
+            <input type="text" id="customSlugInput" placeholder="nama-projek-custom" />
+            <button id="regenerateCustomUrlBtn" class="btn-cyber-ghost btn-sm">Update Slug</button>
+          </div>
+          <div class="copy-input-row">
+            <input type="text" id="shareUrlInput" readonly value="Membuat tautan..." />
+            <button id="copyShareUrlBtn" class="btn-cyber-outline btn-sm">Salin Link</button>
+          </div>
+          <span id="shareUrlNote" class="share-note"></span>
+        </div>
+
+        <!-- Option 4: Offline HTML Snapshot & Tree Preview -->
+        <div class="share-option-card">
+          <h4>4. Snapshot HTML Interaktif &amp; Pratinjau Tree</h4>
+          <pre id="shareTreePreview" class="tree-preview-box"></pre>
+          <button id="downloadSnapshotHtmlBtn" class="btn-cyber-outline btn-block">
+            <span>Download File Snapshot (.HTML) Mandiri</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Libraries: JSZip, Highlight.js, Marked.js, LZ-String -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/db.js"></script>
+  <script src="js/zip-engine.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
